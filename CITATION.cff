@@ -1,9 +1,0 @@
-cff-version: 1.2.0
-message: "Please cite this formalization and the associated mathematical preprint."
-title: "Alemetria: Decision Preservation"
-type: software
-authors:
-  - family-names: Blinkova
-    given-names: Alisa Vladimirovna
-version: "1.0"
-license: Apache-2.0
