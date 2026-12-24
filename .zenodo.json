@@ -1,0 +1,12 @@
+{
+  "title": "Alemetria: Decision Preservation",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Blinkova, Alisa Vladimirovna"
+    }
+  ],
+  "version": "1.0",
+  "description": "Lean 4 formalization associated with the mathematical preprint. The checked scope and machine verification logs are included with the release.",
+  "license": "Apache-2.0"
+}
