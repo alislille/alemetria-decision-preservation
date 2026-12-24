@@ -1,0 +1,31 @@
+version: v0.4
+project:
+  name: "Alemetria: Decision Preservation"
+  description: >-
+    For binary observation systems of positive finite width and a nonnegative integer error-budget bound,
+    this development identifies the least order of local comparison sufficient to preserve every
+    family of compatible groups at all budgets up to the bound. It proves sufficiency, constructs
+    sharp counterexamples below the threshold, and relates equality of these families to mutual
+    transfer of admissible decisions for unrestricted finite action dictionaries.
+  authors: ["Alisa Vladimirovna Blinkova"]
+  responsible_maintainers: ["Alisa Vladimirovna Blinkova"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+sources:
+  - title: "Точный порог сохранения решений при замене двоичных систем наблюдения"
+    type: paper
+    authors: ["Alisa Vladimirovna Blinkova"]
+    doi: "10.5281/zenodo.25166011"
+    relationship: formalizes
+automation:
+  methods:
+    - method: agent
+      tool_setup: "Generative AI assisted with the Lean formalization, adaptation to the module system, and verification tooling."
+review:
+  status: agent-reviewed
+  notes: "An independent AI reviewer compared the formalized statements with the mathematical account and the published Lean source, accepted all eight selected statements and the preserved proof corpus, and audited the final build and fresh kernel replay. Local diagnostic comparison of the complete selected dependency closures found no remaining discrepancy. A second independent AI reviewer designed and assessed a separate clean reproduction with eight exact target types, 175 own constants and a successful fresh kernel replay. External Palomar verification and human peer review are not claimed."
+related_formalizations:
+  - id: "10.5281/zenodo.25597152"
+    relationship: adapts
+    note: "Previously released Lean 4.33.1 source and reproducibility logs. The candidate ports the same proof corpus to Lean 4.35.0."

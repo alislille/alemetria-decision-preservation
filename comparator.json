@@ -1,0 +1,19 @@
+{
+  "challenge_module": "DecisionPreservationChallenge",
+  "solution_module": "DecisionPreservationSolution",
+  "theorem_names": [
+    "P102.light_exact",
+    "P102.sharp_witness",
+    "P102.theorem1",
+    "P102.exact_threshold",
+    "P102.sufficient_iff",
+    "P102.transfers_iff",
+    "P102.decision_equiv",
+    "P102.decision_threshold"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
