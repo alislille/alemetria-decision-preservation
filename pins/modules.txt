@@ -1,0 +1,10 @@
+Mathlib.Algebra.BigOperators.Ring.Finset
+Mathlib.Algebra.Order.BigOperators.Group.Finset
+Mathlib.Data.Fintype.EquivFin
+Mathlib.Data.Fintype.Powerset
+Mathlib.Data.Fintype.Sum
+Mathlib.Data.Nat.Choose.Sum
+Mathlib.Data.Finset.Max
+Mathlib.Logic.Equiv.Fin.Basic
+Mathlib.Tactic.Ring
+Mathlib.Tactic.Linarith

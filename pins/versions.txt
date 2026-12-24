@@ -1,0 +1,18 @@
+P102 Lean v1.0 / 2026-12-17
+Target: А. В. Блинкова. Точный порог сохранения решений при замене двоичных систем наблюдения, 13.12.2026, §§2–3, theorem 1. §4 for the action corollary.
+Input SHA256 (not redistributed):
+4ef96e8f921ad58471403383093002b2d987d9923e7c06032114d1ccd5318125  P102_RU_v14.pdf (259741 bytes)
+6ccdae18291a5876aefdc35537e59361086af282b6aff30a4bba0d5c7d69c5cf  Preprints_Word_Lean_RU_v13.zip (342394 bytes)
+The older formal/Decision.lean contains Observations.decision_criterion, transfer, converse. Not used as proof of Theorem 1. No imports from that archive.
+Auxiliary roadmap: P102_progress.md, §§ А.1–А.2. No result from А.3 onward assumed.
+Lean 4.33.1 x86_64-unknown-linux-gnu Release, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Lake 5.0.0-src+819816b. Leanchecker shipped in the official toolchain.
+Lean archive: https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+SHA256 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+Mathlib v4.33.1, tag resolves to 0df444a360eaa60ab8c11dca51a86af692955474
+Mathlib archive: https://github.com/leanprover-community/mathlib4/archive/refs/tags/v4.33.1.tar.gz
+SHA256 70bb4e5cdc95d4e4559c08714f8b6f6e921064a17b6703970d221ced40168f9b
+Pinned dependencies: mathlib-manifest.json, identical to upstream lake-manifest.json
+SHA256 1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03
+The official Mathlib source tarball and the pinned package source archives were used locally. Its cache client was built using path dependencies. The original manifest was restored before downloading the Mathlib cache and running any project checks. Official Mathlib cache: 1023 modules, selected by pins/modules.txt.
+Runner: Bash, Python 3.12.16. No Python packages are required.
