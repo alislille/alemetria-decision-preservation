@@ -1,0 +1,120 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib v4.33.1; pinned dependency manifest: 1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03
+Source scan: 39 public theorems; 17 private helper theorems.
+Empty output directory. Search paths: only new output, Mathlib packages and toolchain.
+COMPILE Basic.lean
+COMPILE Layers.lean
+COMPILE Mass.lean
+COMPILE Isometry.lean
+COMPILE Parity.lean
+COMPILE Radius.lean
+COMPILE Core.lean
+COMPILE Bounds.lean
+COMPILE Sharp.lean
+COMPILE Theorem.lean
+COMPILE Decisions.lean
+COMPILE Audit.lean
+def P102.Eligible : ℕ → ℕ → ℕ → Prop :=
+fun d t k => 2 ≤ k ∧ k % 2 = 0 ∧ 2 ^ (k - 2) ≤ d ∧ P102.a k ≤ t
+def P102.Iso : {H J : Type} → [DecidableEq H] → (J → Finset H) → (J → Finset H) → Finset H → Prop :=
+fun {H J} [DecidableEq H] X Y S => ∃ e, ∀ (j : J), S ∩ X j = S ∩ Y (e j) ∨ S ∩ X j = S \ Y (e j)
+def P102.Local : {H J : Type} → [DecidableEq H] → (J → Finset H) → (J → Finset H) → ℕ → Prop :=
+fun {H J} [DecidableEq H] X Y r => ∀ (S : Finset H), S.card ≤ r → P102.Iso X Y S
+def P102.hist : {H J : Type} → [DecidableEq H] → [Fintype J] → (J → Finset H) → Finset H → Finset H → ℕ :=
+fun {H J} [DecidableEq H] [Fintype J] X S v => ∑ j, ((if S ∩ X j = v then 1 else 0) + if S \ X j = v then 1 else 0)
+def P102.dist : {H J : Type} → [DecidableEq H] → [Fintype J] → (J → Finset H) → (J → Bool) → H → ℕ :=
+fun {H J} [DecidableEq H] [Fintype J] X c i => ∑ j, if i ∈ X j ↔ c j = false then 1 else 0
+def P102.Cover : {H J : Type} → [DecidableEq H] → [Fintype J] → (J → Finset H) → Finset H → ℕ → Prop :=
+fun {H J} [DecidableEq H] [Fintype J] X S q => ∃ c, ∀ i ∈ S, P102.dist X c i ≤ q
+def P102.Sufficient : ℕ → ℕ → ℕ → Prop :=
+fun d t r =>
+  ∀ (H J : Type) [inst : DecidableEq H] [Fintype H] [Nonempty H] [inst_3 : Fintype J],
+    Fintype.card J = d →
+      ∀ (X Y : J → Finset H), P102.Local X Y r → ∀ q ≤ t, ∀ (S : Finset H), P102.Cover X S q ↔ P102.Cover Y S q
+def P102.DecisionSufficient : ℕ → ℕ → ℕ → Prop :=
+fun d t r =>
+  ∀ (H J : Type) [inst : DecidableEq H] [Fintype H] [Nonempty H] [inst_3 : Fintype J],
+    Fintype.card J = d → ∀ (X Y : J → Finset H), P102.Local X Y r → ∀ q ≤ t, P102.Transfers X Y q ∧ P102.Transfers Y X q
+P102.iso_iff {H J : Type} [DecidableEq H] {X Y : J → Finset H} {S : Finset H} [Fintype J] :
+  P102.Iso X Y S ↔ ∀ v ⊆ S, P102.hist X S v = P102.hist Y S v
+P102.minimal_kernel {H J : Type} [DecidableEq H] [Fintype J] {S : Finset H} {X Y : J → Finset H} (hn : ¬P102.Iso X Y S)
+  (hd : ∀ i ∈ S, P102.Iso X Y (S.erase i)) :
+  2 ≤ S.card ∧ S.card % 2 = 0 ∧ ∃ s, ∀ v ⊆ S, v.card % 2 = s % 2 → 1 ≤ P102.hist X S v
+P102.light_exact {k : ℕ} (h : 2 ≤ k) (he : k % 2 = 0) : P102.weight k (k / 2 + 1) = 2 * k * P102.a k
+P102.covered_iso {H J : Type} [DecidableEq H] [Fintype J] {X Y : J → Finset H} {S : Finset H} {d t r q : ℕ}
+  (hd : Fintype.card J = d) (hr : ∀ (k : ℕ), P102.Eligible d t k → k ≤ r) (hl : P102.Local X Y r) (hqt : q ≤ t)
+  (hc : P102.Cover X S q) : P102.Iso X Y S
+P102.upper {d t r : ℕ} (hr : ∀ (k : ℕ), P102.Eligible d t k → k ≤ r) : P102.Sufficient d t r
+P102.sharp_witness {k r d t : ℕ} (hk : P102.Eligible d t k) (hr : r < k) :
+  ∃ X Y, P102.Local X Y r ∧ P102.Cover X Finset.univ (P102.a k) ∧ ¬P102.Cover Y Finset.univ (P102.a k)
+P102.lower {k r d t : ℕ} (hs : P102.Sufficient d t r) (hk : P102.Eligible d t k) : k ≤ r
+P102.theorem1 (d t : ℕ) (hd : 1 ≤ d) :
+  IsGreatest {k | P102.Eligible d t k} (P102.L d t) ∧ IsLeast {r | P102.Sufficient d t r} (P102.L d t)
+P102.exact_threshold (d t r : ℕ) (hd : 1 ≤ d) : IsLeast {n | P102.Sufficient d t n} r ↔ r = P102.L d t
+P102.decision_threshold (d t : ℕ) (hd : 1 ≤ d) : IsLeast {r | P102.DecisionSufficient d t r} (P102.L d t)
+'P102.layer_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.parity_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.light_lt_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.hist_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.hist_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.iso_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.iso_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.iso_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.iso_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.hist_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.hist_extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.minimal_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.kernel_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.light_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.core_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.pad_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.light_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.minimal_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.covered_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.core_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.cores_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.light_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.heavy_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.sharp_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.mem_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.eligible_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.max_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.sufficient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.dist_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.row_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.transfers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.decision_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P102.decision_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+[0, 1, 5, 22]
+[2, 4, 4, 6, 8]
+AXIOMS PASS: 39 public theorems; no project axiom.
+REPLAY Basic
+replaying Basic
+REPLAY Layers
+replaying Layers
+REPLAY Mass
+replaying Mass
+REPLAY Isometry
+replaying Isometry
+REPLAY Parity
+replaying Parity
+REPLAY Radius
+replaying Radius
+REPLAY Core
+replaying Core
+REPLAY Bounds
+replaying Bounds
+REPLAY Sharp
+replaying Sharp
+REPLAY Theorem
+replaying Theorem
+REPLAY Decisions
+replaying Decisions
+NEGATIVE CONTROL PASS: True.intro rejected as a proof of False; exit 1
+PASS: clean Lean build; kernel replay; axiom whitelist; negative control.
